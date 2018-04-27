@@ -1083,3 +1083,81 @@ Reponse
     }
 }
 ```
+### 2.3.SearchArDepositByKeyword
+#### Type GET endpoint = http://localhost:8002/ardeposits?keyword=AIP
+#### Response
+```
+{
+    "status": "success",
+    "data": [
+        {
+            "row_order": 111,
+            "doc_no": "AIP-5911-00841",
+            "doc_date": "2018-04-06T00:00:00Z",
+            "tax_type": 0,
+            "source": 0,
+            "save_from": 0,
+            "tax_no": "AIP-5911-00841",
+            "tax_date": "2018-04-06T00:00:00Z",
+            "book_code": "",
+            "ar_code": "อ-3129",
+            "ar_name": "",
+            "sale_code": "56163",
+            "sale_name": "",
+            "depart_code": "",
+            "credit_day": 10,
+            "due_date": "2018-05-07T00:00:00Z",
+            "tax_rate": 7,
+            "is_confirm": 0,
+            "my_description": "",
+            "before_tax_amount": 11160,
+            "tax_amount": 840,
+            "total_amount": 12000,
+            "sum_of_w_tax": 0,
+            "net_amount": 12000,
+            "bill_balance": 12000,
+            "other_income": 0,
+            "other_expense": 0,
+            "excess_amount_1": 0,
+            "excess_amount_2": 0,
+            "charge_amount": 0,
+            "change_amount": 0,
+            "ref_no": "S01-ROV6104-0001",
+            "currency_code": "",
+            "exchange_rate": 1,
+            "sum_cash_amount": 0,
+            "sum_chq_amount": 0,
+            "sum_credit_amount": 0,
+            "sum_bank_amount": 12000,
+            "gl_format": "D01",
+            "gl_start_posting": 0,
+            "is_post_gl": 0,
+            "is_cancel": 0,
+            "is_return_money": 0,
+            "allocate_code": "",
+            "project_code": "",
+            "bill_group": "",
+            "recur_name": "",
+            "confirm_code": "",
+            "confirm_date_time": "",
+            "cancel_code": "",
+            "cancel_date_time": "",
+            "creator_code": "somrod",
+            "create_date_time": "2018-04-27T11:25:52.14Z",
+            "last_editor_code": "",
+            "last_edit_date_t": "",
+            "user_code": "",
+            "credit_type": "",
+            "confirm_no": "",
+            "credit_ref_no": "",
+            "bank_code": "41",
+            "bank_branch_code": "",
+            "bank_ref_no": "",
+            "trans_bank_date": "",
+            "ref_date": "",
+            "cdcs": null,
+            "chqs": null
+        }
+    ]
+}
+```
