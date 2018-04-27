@@ -1277,3 +1277,7 @@ type ListArDpsCreditCard struct {
 	ChargeAmount   float64 `json:"charge_amount" db:"ChargeAmount"`
 }
 ```
+### API
+### 3.1.InsertAndEditArDepositSpecial
+#### Type POST endpoint = http://localhost:8002/ardepositspecial
+#### Request
