@@ -1,8 +1,8 @@
 # BCAccount_API
 
 ## Module Sale
-
-## 1.BCArInvoice ขายสินค้า
+## ****************************************************************************************
+## 1.BCArInvoice ขายสินค้า 
 ### Model
 ```
 type ArInvoice struct {
@@ -197,7 +197,7 @@ type ListInvCreditCard struct {
 	ChargeAmount   float64 `json:"charge_amount" db:"ChargeAmount"`
 }
 ```	
-### API
+### API 
 ### 1.1.InsertAndEditArInvoice
 #### Type POST endpoint = http://localhost:8002/arinvoice
 #### Request
@@ -784,6 +784,8 @@ Response
     ]
 }
 ```
+
+## ****************************************************************************************
 ## 2.BCArDeposit รับเงินมัดจำ
 ### Model
 ```
@@ -1161,6 +1163,8 @@ Reponse
     ]
 }
 ```
+
+## ****************************************************************************************
 ## 3.BCArDepositSpecial รับเงินมัดจำล่วงหน้า
 ### Model
 ```
@@ -1709,6 +1713,7 @@ Response
 }
 ```
 
+## ****************************************************************************************
 ## 4.BCCreditNote ลดหนี้ขายสินค้า
 ### Model
 ```
@@ -2469,6 +2474,341 @@ Response
                     "packing_rate_2": 1
                 }
             ],
+            "cdcs": null,
+            "chqs": null
+        }
+    ]
+}
+```
+
+## ****************************************************************************************
+## 5.BCDebitNote1 เพิ่มหนี้ขายสินค้า
+### Model
+```
+type DbtItem struct {
+	MyType         int     `json:"my_type" db:"MyType"`
+	ItemCode       string  `json:"item_code" db:"ItemCode"`
+	ItemType       int     `json:"item_type" db:"ItemType"`
+	MyDescription  string  `json:"my_description" db:"MyDescription"`
+	ItemName       string  `json:"item_name" db:"ItemName"`
+	WHCode         string  `json:"wh_code" db:"WHCode"`
+	ShelfCode      string  `json:"shelf_code" db:"ShelfCode"`
+	DiscQty        float64 `json:"disc_qty" db:"DiscQty"`
+	TempQty        float64 `json:"temp_qty" db:"TempQty"`
+	BillQty        float64 `json:"bill_qty" db:"BillQty"`
+	Price          float64 `json:"price" db:"Price"`
+	DiscountWord   string  `json:"discount_word" db:"DiscountWord"`
+	DiscountAmount float64 `json:"discount_amount" db:"DiscountAmount"`
+	Amount         float64 `json:"amount" db:"Amount"`
+	NetAmount      float64 `json:"net_amount" db:"NetAmount"`
+	HomeAmount     float64 `json:"home_amount" db:"HomeAmount"`
+	SumOfCost      float64 `json:"sum_of_cost" db:"SumOfCost"`
+	UnitCode       string  `json:"unit_code" db:"UnitCode"`
+	InvoiceNo      string  `json:"invoice_no" db:"InvoiceNo"`
+	IsCancel       int     `json:"is_cancel" db:"IsCancel"`
+	LineNumber     int     `json:"line_number" db:"LineNumber"`
+	RefLineNumber  int     `json:"ref_line_number" db:"RefLineNumber"`
+	BarCode        string  `json:"bar_code" db:"BarCode"`
+	AverageCost    float64 `json:"average_cost" db:"AverageCost"`
+	LotNumber      string  `json:"lot_number" db:"LotNumber"`
+	PackingRate1   float64 `json:"packing_rate_1" db:"PackingRate1"`
+	PackingRate2   float64 `json:"packing_rate_2" db:"PackingRate2"`
+}
+
+type ListDbtRecMoney struct {
+	CreditType     string `json:"credit_type" db:"CreditType"`
+	ConfirmNo      string `json:"confirm_no" db:"ConfirmNo"`
+	CreditRefNo    string `json:"credit_ref_no" db:"CreditRefNo"`
+	CreditDueDate  string `json:"credit_due_date" db:"CreditDueDate"`
+	BankCode       string `json:"bank_code" db:"BookCode"`
+	BankBranchCode string `json:"bank_branch_code" db:"BankBranchCode"`
+	BankRefNo      string `json:"bank_ref_no" db:"BankRefNo"`
+	TransBankDate  string `json:"trans_bank_date" db:"TransBankDate"`
+	RefDate        string `json:"ref_date" db:"RefDate"`
+}
+
+type ListDbtChqIn struct {
+	ChqNumber      string  `json:"chq_number" db:"ChqNumber"`
+	BankCode       string  `json:"bank_code" db:"BankCode"`
+	BankBranchCode string  `json:"bank_branch_code" db:"BankBranchCode"`
+	BookNo         string  `json:"book_no" db:"BookNo"`
+	ReceiveDate    string  `json:"receive_date" db:"ReceiveDate"`
+	DueDate        string  `json:"due_date" db:"DueDate"`
+	Status         int     `json:"status" db:"Status"`
+	Amount         float64 `json:"amount" db:"Amount"`
+	Balance        float64 `json:"balance" db:"Balance"`
+	RefChqRowOrder int     `json:"ref_chq_row_order" db:"RefChqRowOrder"`
+	StatusDate     string  `json:"status_date" db:"StatusDate"`
+	StatusDocNo    string  `json:"status_doc_no" db:"StatusDocNo"`
+}
+
+type ListDbtCreditCard struct {
+	BankCode       string  `json:"bank_code" db:"BankCode"`
+	CreditCardNo   string  `json:"credit_card_no" db:"CreditCardNo"`
+	ReceiveDate    string  `json:"receive_date" db:"ReceiveDate"`
+	DueDate        string  `json:"due_date" db:"DueDate"`
+	BookNo         string  `json:"book_no" db:"BookNo"`
+	Status         int     `json:"status" db:"Status"`
+	StatusDate     string  `json:"status_date" db:"StatusDate"`
+	StatusDocNo    string  `json:"status_doc_no" db:"StatusDocNo"`
+	BankBranchCode string  `json:"bank_branch_code" db:"BankBranchCode"`
+	Amount         float64 `json:"amount" db:"Amount"`
+	MyDescription  string  `json:"my_description" db:"MyDescription"`
+	CreditType     string  `json:"credit_type" db:"CreditType"`
+	ConfirmNo      string  `json:"confirm_no" db:"ConfirmNo"`
+	ChargeAmount   float64 `json:"charge_amount" db:"ChargeAmount"`
+}
+```
+
+### 5.1.InsertAndEditDebitNote
+#### Type POST endpoint = http://localhost:8002/debitnote
+#### Request
+```
+{
+"doc_no":"S01-DCV6104-0002",
+"doc_date":"2018/04/09",
+"tax_type":1,
+"ar_code": "45040",
+"sale_code": "01",
+"my_description":"",
+"sum_of_item_amount":1000,
+"sum_old_amount":1000,
+"sum_true_amount":"",
+"sumof_diff_amount":"",
+"sumof_before_tax":"",
+"sum_of_tax_amount":"",
+"sum_of_total_tax":70,
+"sum_cash_amount":"",
+"sum_chq_amount":"",
+"sum_credit_amount":"",
+"sum_bank_amount":"",
+"user_code":"moo",
+"subs":[],
+"cdcs":[],
+"chqs":[]
+}
+```
+Response
+```
+{
+    "status": "success",
+    "data": {
+        "save_from": 0,
+        "doc_no": "S01-DCV6104-0002",
+        "tax_no": "S01-DCV6104-0002",
+        "doc_date": "2018/04/09",
+        "creator_code": "",
+        "create_date_time": "",
+        "last_editor_code": "",
+        "last_edit_date_t": "",
+        "credit_day": 0,
+        "due_date": "",
+        "tax_type": 1,
+        "ar_code": "45040",
+        "ar_name": "",
+        "sale_code": "01",
+        "sale_name": "",
+        "depart_code": "",
+        "tax_rate": 7,
+        "is_confirm": 0,
+        "my_description": "",
+        "sum_of_item_amount": 1000,
+        "sum_old_amount": 1000,
+        "sum_true_amount": 930,
+        "sumof_diff_amount": 0,
+        "sumof_before_tax": 65.42,
+        "sum_of_tax_amount": 4.58,
+        "sum_of_total_tax": 70,
+        "sum_of_except_tax": 0,
+        "sum_of_zero_tax": 0,
+        "sum_of_w_tax": 0,
+        "discount_word": "",
+        "discount_amount": 0,
+        "net_debt_amount": 70,
+        "bill_balance": 70,
+        "currency_code": "",
+        "exchange_rate": 1,
+        "gl_format": "B05",
+        "is_cancel": 0,
+        "is_complete_save": 1,
+        "return_status": 0,
+        "cause_type": 0,
+        "cause_code": "",
+        "pay_bill_status": 0,
+        "allocate_code": "",
+        "project_code": "",
+        "bill_group": "",
+        "recur_name": "",
+        "confirm_code": "",
+        "confirm_date_time": "",
+        "cancel_code": "",
+        "cancel_date_time": "",
+        "pay_bill_amount": 70,
+        "bill_temporary": 70,
+        "user_code": "moo",
+        "credit_type": "",
+        "confirm_no": "",
+        "credit_ref_no": "",
+        "credit_due_date": "",
+        "bank_code": "",
+        "bank_branch_code": "",
+        "bank_ref_no": "",
+        "trans_bank_date": "",
+        "ref_date": "",
+        "subs": [],
+        "cdcs": [],
+        "chqs": []
+    }
+}
+```
+
+### 5.2.SearchDebitNoteByDocNo
+#### Type GET endpoint = http://localhost:8002/debitnote?docno=S01-DCV6104-0002
+#### Response
+```
+{
+    "status": "success",
+    "data": {
+        "save_from": 0,
+        "doc_no": "S01-DCV6104-0002",
+        "tax_no": "S01-DCV6104-0002",
+        "doc_date": "2018-04-09T00:00:00Z",
+        "creator_code": "moo",
+        "create_date_time": "2018-04-27T15:35:44.097Z",
+        "last_editor_code": "",
+        "last_edit_date_t": "1900-01-01T00:00:00Z",
+        "credit_day": 0,
+        "due_date": "1900-01-01T00:00:00Z",
+        "tax_type": 1,
+        "ar_code": "45040",
+        "ar_name": "สมรถ หลักฐาน",
+        "sale_code": "01",
+        "sale_name": "ชนิดาพร เดชอุบ",
+        "depart_code": "",
+        "tax_rate": 7,
+        "is_confirm": 0,
+        "my_description": "",
+        "sum_of_item_amount": 1000,
+        "sum_old_amount": 1000,
+        "sum_true_amount": 930,
+        "sumof_diff_amount": 0,
+        "sumof_before_tax": 65.42,
+        "sum_of_tax_amount": 4.58,
+        "sum_of_total_tax": 70,
+        "sum_of_except_tax": 0,
+        "sum_of_zero_tax": 0,
+        "sum_of_w_tax": 0,
+        "discount_word": "",
+        "discount_amount": 0,
+        "net_debt_amount": 70,
+        "bill_balance": 70,
+        "currency_code": "",
+        "exchange_rate": 1,
+        "gl_format": "B05",
+        "is_cancel": 0,
+        "is_complete_save": 1,
+        "return_status": 0,
+        "cause_type": 0,
+        "cause_code": "",
+        "pay_bill_status": 0,
+        "allocate_code": "",
+        "project_code": "",
+        "bill_group": "",
+        "recur_name": "",
+        "confirm_code": "",
+        "confirm_date_time": "1900-01-01T00:00:00Z",
+        "cancel_code": "",
+        "cancel_date_time": "1900-01-01T00:00:00Z",
+        "pay_bill_amount": 70,
+        "bill_temporary": 70,
+        "user_code": "",
+        "credit_type": "",
+        "confirm_no": "",
+        "credit_ref_no": "",
+        "credit_due_date": "",
+        "bank_code": "",
+        "bank_branch_code": "",
+        "bank_ref_no": "",
+        "trans_bank_date": "",
+        "ref_date": "",
+        "subs": null,
+        "cdcs": null,
+        "chqs": null
+    }
+}
+```
+
+### 5.3.SearchDebitNoteByKeyword
+#### Type GET endpoint = http://localhost:8002/debitnote?docno=S01-DCV6104-0002
+#### Response
+```
+{
+    "status": "success",
+    "data": [
+        {
+            "save_from": 0,
+            "doc_no": "S01-DCV6104-0002",
+            "tax_no": "S01-DCV6104-0002",
+            "doc_date": "2018-04-09T00:00:00Z",
+            "creator_code": "moo",
+            "create_date_time": "2018-04-27T15:35:44.097Z",
+            "last_editor_code": "",
+            "last_edit_date_t": "1900-01-01T00:00:00Z",
+            "credit_day": 0,
+            "due_date": "1900-01-01T00:00:00Z",
+            "tax_type": 1,
+            "ar_code": "45040",
+            "ar_name": "สมรถ หลักฐาน",
+            "sale_code": "01",
+            "sale_name": "ชนิดาพร เดชอุบ",
+            "depart_code": "",
+            "tax_rate": 7,
+            "is_confirm": 0,
+            "my_description": "",
+            "sum_of_item_amount": 1000,
+            "sum_old_amount": 1000,
+            "sum_true_amount": 930,
+            "sumof_diff_amount": 0,
+            "sumof_before_tax": 65.42,
+            "sum_of_tax_amount": 4.58,
+            "sum_of_total_tax": 70,
+            "sum_of_except_tax": 0,
+            "sum_of_zero_tax": 0,
+            "sum_of_w_tax": 0,
+            "discount_word": "",
+            "discount_amount": 0,
+            "net_debt_amount": 70,
+            "bill_balance": 70,
+            "currency_code": "",
+            "exchange_rate": 1,
+            "gl_format": "B05",
+            "is_cancel": 0,
+            "is_complete_save": 1,
+            "return_status": 0,
+            "cause_type": 0,
+            "cause_code": "",
+            "pay_bill_status": 0,
+            "allocate_code": "",
+            "project_code": "",
+            "bill_group": "",
+            "recur_name": "",
+            "confirm_code": "",
+            "confirm_date_time": "1900-01-01T00:00:00Z",
+            "cancel_code": "",
+            "cancel_date_time": "1900-01-01T00:00:00Z",
+            "pay_bill_amount": 70,
+            "bill_temporary": 70,
+            "user_code": "",
+            "credit_type": "",
+            "confirm_no": "",
+            "credit_ref_no": "",
+            "credit_due_date": "",
+            "bank_code": "",
+            "bank_branch_code": "",
+            "bank_ref_no": "",
+            "trans_bank_date": "",
+            "ref_date": "",
+            "subs": null,
             "cdcs": null,
             "chqs": null
         }
